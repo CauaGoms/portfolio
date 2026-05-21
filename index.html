@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cauã Marvila — Portfólio</title>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+        <style>
+    :root {
+      --bg:       #0a1428;
+      --bg2:      #111f38;
+      --bg3:      #192b4d;
+      --card:     #13233f;
+      --border:   rgba(0, 210, 255, 0.15);
+      --border2:  rgba(0, 210, 255, 0.30);
+      --cyan:     #00d2ff;
+      --cyan2:    rgba(0, 210, 255, 0.5);
+      --orange:   #ff8a4c;
+      --text:     #e6f0fa;
+      --muted:    #8ca8c3;
+      --max:      1200px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-thumb { background: var(--cyan2); border-radius: 2px; }
+
+    /* ── WRAPPER ── */
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 20, 40, 0.88);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 3rem;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--cyan); }
+    .nav-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      border: 1px solid var(--cyan2);
+      padding: 0.45rem 1.1rem;
+      border-radius: 2px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: rgba(0,210,255,0.1); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 40%, black 20%, transparent 80%);
+    }
+    .hero-glow-r {
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,210,255,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow-l {
+      position: absolute; bottom: -80px; left: 5%;
+      width: 450px; height: 450px;
+      background: radial-gradient(circle, rgba(224,121,60,0.05) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 3rem;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.2rem;
+    }
+    .hero-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--cyan); }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 9vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: 0.04em;
+      color: #ecf4ff;
+      margin-bottom: 1.4rem;
+    }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+      max-width: 440px;
+    }
+    .hero-btns { display: flex; gap: 0.85rem; }
+    .btn-p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      background: var(--cyan); color: #0a1428;
+      padding: 0.75rem 1.75rem; border-radius: 2px; text-decoration: none;
+      font-weight: 500; transition: opacity 0.2s, transform 0.2s;
+    }
+    .btn-p:hover { opacity: 0.85; transform: translateY(-1px); }
+    .btn-g {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text); border: 1px solid var(--border2);
+      padding: 0.75rem 1.75rem; border-radius: 2px; text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-g:hover { border-color: var(--cyan2); color: var(--cyan); }
+
+    /* hero right: profile image & stats stack */
+    .hero-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .profile-container {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+    }
+    .profile-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 90px;
+      overflow: hidden;
+      border: 80px solid var(--border1);
+      background: var(--card);
+    }
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      filter: grayscale(0%) contrast(100%) brightness(100%);
+      mix-blend-mode: normal;
+      transform: scale(1.00);
+      
+    }
+    .profile-wrapper:hover .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(110%) brightness(90%);
+      mix-blend-mode: luminosity;
+      transition: filter 0.4s ease, mix-blend-mode 0.4s ease, transform 0.4s ease;
+      
+    }
+    /* Moldura decorativa tech externa */
+    .profile-container::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px dashed rgba(0, 210, 255, 0.2);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .hero-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.2rem;
+      transition: border-color 0.25s;
+    }
+    .stat-card:hover { border-color: var(--border2); }
+    .stat-card.wide { grid-column: span 2; display: flex; align-items: center; gap: 1.5rem; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 0; }
+    .s-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .s-label::before { content: '//'; color: var(--muted); }
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      letter-spacing: 0.05em;
+      color: #ecf4ff;
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .s-intro { font-size: 1rem; color: var(--muted); max-width: 500px; line-height: 1.8; margin-bottom: 3.5rem; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1.1rem; line-height: 1.9; font-size: 0.97rem; }
+    .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem; }
+    .sk {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .sk:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .sk-name { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cyan); margin-bottom: 0.15rem; }
+    .sk-desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--bg); }
+    .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .proj-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .proj-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s;
+      z-index: 2;
+    }
+    .proj-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+    .proj-card:hover::after { transform: scaleX(1); }
+    .proj-card.feat { grid-column: span 2; flex-direction: row; }
+    
+    /* Imagens dos Projetos */
+    .proj-img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg3);
+      display: block;
+    }
+    .proj-img-wrapper::before {
+      content: 'Abrir projeto↗';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(10, 20, 40, 0.85);
+      border: 1px solid var(--cyan2);
+      color: var(--cyan);
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .proj-card:hover .proj-img-wrapper::before {
+      opacity: 1;
+    }
+    .proj-card.feat .proj-img-wrapper {
+      width: 45%;
+      height: 100%;
+      aspect-ratio: auto;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+    }
+    .proj-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8) contrast(110%);
+      transition: transform 0.5s ease, filter 0.5s ease;
+    }
+    .proj-card:hover .proj-img {
+      transform: scale(1.04);
+      filter: brightness(1) contrast(100%);
+    }
+    .proj-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .proj-card.feat .proj-info {
+      padding: 1.75rem;
+      width: 55%;
+    }
+    .proj-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #0a1428; background: var(--cyan);
+      padding: 0.18rem 0.55rem; border-radius: 2px; display: inline-block; margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+    .proj-badge.or { background: var(--orange); }
+    .proj-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 1.1rem;
+      color: #ecf4ff; margin-bottom: 0.65rem;
+    }
+    .proj-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.4rem; }
+    .proj-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1.3rem; margin-top: auto; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem; letter-spacing: 0.05em;
+      color: var(--cyan2); border: 1px solid rgba(0,210,255,0.18);
+      padding: 0.18rem 0.5rem; border-radius: 2px;
+    }
+    .proj-links { display: flex; gap: 1rem; }
+    .proj-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .proj-link:hover { opacity: 0.65; }
+
+    /* ── ARTICLES ── */
+    #articles { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .art-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .art-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      text-decoration: none;
+      display: flex; flex-direction: column; gap: 0.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .art-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+    .art-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); display: flex; gap: 0.75rem; align-items: center;
+    }
+    .art-meta .dot { color: var(--cyan); font-size: 0.5rem; }
+    .art-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      color: #ecf4ff; line-height: 1.35;
+    }
+    .art-excerpt { font-size: 0.85rem; color: var(--muted); line-height: 1.7; flex: 1; }
+    .art-cta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cyan); margin-top: 0.5rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--bg); }
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .timeline { position: relative; padding-left: 1.5rem; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 0.45rem; bottom: 0;
+      width: 1px; background: linear-gradient(to bottom, var(--cyan), transparent);
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -1.5rem; top: 0.45rem;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 8px var(--cyan2);
+    }
+    .tl-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cyan); margin-bottom: 0.25rem;
+    }
+    .tl-role { font-weight: 600; font-size: 1rem; color: #ecf4ff; margin-bottom: 0.1rem; }
+    .tl-company {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem; color: var(--muted); margin-bottom: 0.65rem;
+    }
+    .tl-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.8; }
+    .edu-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.4rem 1.6rem;
+    }
+    .edu-degree { font-weight: 600; font-size: 0.97rem; color: #ecf4ff; margin-bottom: 0.2rem; }
+    .edu-school {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem; color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--bg2); border-top: 1px solid var(--border); text-align: center; }
+    #contact .s-label { justify-content: center; }
+    #contact .s-label::before { display: none; }
+    .contact-email {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      letter-spacing: 0.08em;
+      color: var(--cyan); text-decoration: none;
+      display: block; margin: 1.5rem 0 2rem;
+      transition: opacity 0.2s;
+    }
+    .contact-email:hover { opacity: 0.7; }
+    .socials { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 5rem; }
+    .soc {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem; border-radius: 2px; text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .soc:hover { color: var(--cyan); border-color: var(--border2); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 1.75rem 3rem;
+      max-width: var(--max); margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .f-copy {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em;
+    }
+    .f-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem; color: var(--cyan); letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fu { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fu.vis { opacity: 1; transform: none; }
+    .fu:nth-child(1) { transition-delay: 0ms; }
+    .fu:nth-child(2) { transition-delay: 70ms; }
+    .fu:nth-child(3) { transition-delay: 140ms; }
+    .fu:nth-child(4) { transition-delay: 210ms; }
+    .fu:nth-child(5) { transition-delay: 280ms; }
+    .fu:nth-child(6) { transition-delay: 350ms; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .wrap, .hero-content, .nav-inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 5rem 0; }
+      .hero-content { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-right-stack { max-width: 450px; margin: 0 auto; width: 100%; }
+      .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .exp-grid, .art-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card.feat { grid-column: span 1; flex-direction: column; }
+      .proj-card.feat .proj-img-wrapper { width: 100%; aspect-ratio: 16 / 9; border-right: none; border-bottom: 1px solid var(--border); }
+      .proj-card.feat .proj-info { width: 100%; padding: 1.5rem; }
+      footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-inner">
+                <a class="nav-logo" href="#">CM.</a>
+                <ul class="nav-links">
+                    <li>
+                        <a href="#about">Sobre</a>
+                    </li>
+                    <li>
+                        <a href="#projects">Projetos</a>
+                    </li>
+                    <li>
+                        <a href="#articles">Artigos</a>
+                    </li>
+                    <li>
+                        <a href="#experience">Experiência</a>
+                    </li>
+                    <li>
+                        <a href="#contact">Contato</a>
+                    </li>
+                </ul>
+                <a class="nav-cta" href="#contact">Falar comigo</a>
+            </div>
+        </nav>
+        <section id="hero">
+            <div class="hero-bg-grid"></div>
+            <div class="hero-glow-r"></div>
+            <div class="hero-glow-l"></div>
+            <div class="hero-content">
+                <div>
+                    <p class="hero-label">cauamarvila.com.br</p>
+                    <h1>
+                        CAUÃ GOMES
+                        <br>
+                        <em>MARVILA</em>
+                    </h1>
+                    <p class="hero-desc">
+                        Desenvolvedor Backend & Pesquisador focado em transformar tecnologia em soluções para problemas reais com Código limpo, arquitetura sólida e uma pitada de criatividade.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#projects" class="btn-p">Ver Projetos →</a>
+                        <a href="#articles" class="btn-g">Publicações</a>
+                    </div>
+                </div>
+                <div class="hero-right-stack">
+                    <div class="profile-container fu">
+                        <div class="profile-wrapper">
+                            <img src="minha_foto.jpeg" alt="Cauã Marvila" class="profile-img">
+                        </div>
+                    </div>
+                    <div class="hero-stats-grid">
+                        <div class="stat-card fu">
+                            <div class="stat-num">8+</div>
+                            <div class="stat-label">Tecnologias</div>
+                        </div>
+                        <div class="stat-card fu">
+                            <div class="stat-num">3</div>
+                            <div class="stat-label">Publicações</div>
+                        </div>
+                        <div class="stat-card fu">
+                            <div class="stat-num">1k+</div>
+                            <div class="stat-label">Linhas Refatoradas</div>
+                        </div>
+                        <div class="stat-card fu">
+                            <div class="stat-num">3+</div>
+                            <div class="stat-label">Sistemas em produção</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="about">
+            <div class="wrap">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p class="s-label">Sobre mim</p>
+                        <h2>CONSTRUINDO SOLUÇÕES</h2>
+                        <p>Sou desenvolvedor e pesquisador que busca aprender e refinar cada linha de um sistema. Sei que não existe solução perfeita, mas reconheço a linha tênue entre uma arquitetura que resolve o problema por alguns dias e outra que sustenta o negócio por anos.</p>
+                        <p>Meu trabalho está na interseção entre desenvolvimento de software, arquitetura de sistemas e pesquisa aplicada. Fora do código, escrevo artigos científicos, contribuo com projetos de pesquisa e exploro novas tecnologias antes que virem tendência.</p>
+                        <br>
+                        <a href="#contact" class="btn-p">Entre em contato →</a>
+                    </div>
+                    <div>
+                        <div class="skills-grid">
+                            <div class="sk fu">
+                                <div class="sk-name">Backend & APIs</div>
+                                <div class="sk-desc">Python (FastAPI, Django), Pydantic, Jinja2</div>
+                            </div>
+                            <div class="sk fu">
+                                <div class="sk-name">Front-end</div>
+                                <div class="sk-desc">Next.js, Remix, TypeScript, Tailwind CSS, Atomic Design</div>
+                            </div>
+                            <div class="sk fu">
+                                <div class="sk-name">Cloud & DevOps</div>
+                                <div class="sk-desc">Docker, CI/CD, Git/GitHub</div>
+                            </div>
+                            <div class="sk fu">
+                                <div class="sk-name">Dados & IA</div>
+                                <div class="sk-desc">ML, análise de dados, LLMs, RAG, PLN</div>
+                            </div>
+                            <div class="sk fu">
+                                <div class="sk-name">Banco de Dados</div>
+                                <div class="sk-desc">MySQL, PostgreSQL, SQLite</div>
+                            </div>
+                            <div class="sk fu">
+                                <div class="sk-name">Pesquisa</div>
+                                <div class="sk-desc">Publicações técnicas e científicas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="projects">
+            <div class="wrap">
+                <p class="s-label">Projetos</p>
+                <h2>O QUE EU CONSTRUÍ</h2>
+                <p class="s-intro">Seleção dos projetos que fazem parte da minha carreira.</p>
+                <div class="proj-grid">
+                    <div class="proj-card fu">
+                        <a
+                            href="https://hemotec.cauamarvila.com.br"
+                            target="_blank"
+                            class="proj-img-wrapper"
+                            title="Clique para abrir o projeto"
+                        >
+                            <img src="hemotec.jpeg" alt="Hemotec" class="proj-img">
+                        </a>
+                        <div class="proj-info">
+                            <span class="proj-badge">projeto</span>
+                            <h3 class="proj-title">Hemotec</h3>
+                            <p class="proj-desc">Hemotec é um sistema web desenvolvido para otimizar o processo de doação de sangue, conectando doadores, unidades de coleta e gestores em uma plataforma integrada</p>
+                            <div class="proj-stack">
+                                <span class="tag">Python</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">SQLite</span>
+                                <span class="tag">Jinja2</span>
+                                <span class="tag">Docker</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="https://github.com/CauaGoms/Hemotec.git" class="proj-link" target="_blank">GitHub ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card fu">
+                        <a
+                            href="https://voucasar.cauamarvila.com.br"
+                            target="_blank"
+                            class="proj-img-wrapper"
+                            title="Clique para abrir o projeto"
+                        >
+                            <img src="voucasar.png" alt="VouCasar" class="proj-img">
+                        </a>
+                        <div class="proj-info">
+                            <span class="proj-badge or">Open Source</span>
+                            <h3 class="proj-title">VouCasar</h3>
+                            <p class="proj-desc">Projeto open source. VouCasar é uma plataforma para ajudar casais a planejar a lista de presentes de seu casamento de forma simples e eficiente.</p>
+                            <div class="proj-stack">
+                                <span class="tag">React</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Tailwind CSS</span>
+                                <span class="tag">Axios</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">MySQL</span>
+                            </div>
+                            <div class="proj-links">
+                                <a href="https://github.com/CauaGoms/voucasar.git" class="proj-link" target="_blank">GitHub ↗</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proj-card fu">
+                        <a
+                            href="https://integracar.agr.br"
+                            target="_blank"
+                            class="proj-img-wrapper"
+                            title="Clique para abrir o projeto"
+                        >
+                            <img src="integracar.png" alt="IntegraCAR" class="proj-img">
+                        </a>
+                        <div class="proj-info">
+                            <span class="proj-badge">projeto</span>
+                            <h3 class="proj-title">IntegraCAR</h3>
+                            <p class="proj-desc">Iniciativa multi-institucional voltada ao apoio técnico na análise e gestão dos processos do Cadastro Ambiental Rural (CAR) e Simlam no estado do Espírito Santo.</p>
+                            <div class="proj-stack">
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">Python</span>
+                                <span class="tag">MySQL</span>
+                                <span class="tag">Next.js</span>
+                                <span class="tag">TypeScript</span>
+                                <span class="tag">Tailwind CSS</span>
+                                <span class="tag">Docker</span>
+                            </div>
+                            <div class="proj-links">
+                                <p style="min-height: 20px;"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="articles">
+            <div class="wrap">
+                <p class="s-label">Publicações</p>
+                <h2>ESCRITO & PESQUISADO</h2>
+                <p class="s-intro">Publicações sobre tecnologia, IA e pesquisa aplicada.</p>
+                <div class="art-grid">
+                    <a href="https://doi.org/10.5753/sbsi.2026.248331" class="art-card fu" target="_blank">
+                        <div class="art-meta">
+                            <span>Maio 2026</span>
+                        </div>
+                        <div class="art-authors" style="font-size: 0.9em; color: #666; margin-top: 5px;">
+                            Por:
+                            <span>Fernanda de O. Ramos</span>,
+                            <span>Cauã G. Marvila</span>
+                            <span>Cristiano da S. Colombo </span>
+                        </div>
+                        <div class="art-title" style="margin-top: 10px;">A Hybrid Approach for Named Entity Recognition in Clinical Case Reports</div>
+                        <p class="art-excerpt">O ClinptHyb é um modelo híbrido inovador de NER para relatórios clínicos em português brasileiro que combina o framework spaCy com o LLM Llama-3.3-70b como revisor. Desenvolvido via Design Science Research, o modelo superou o BioBERTpt em 8 de 10 categorias — com destaque para o F1-score de 0,97 em Negação —, otimizando a transformação de narrativas médicas em dados estruturados para suporte à decisão clínica.</p>
+                        <span class="art-cta">Ler artigo →</span>
+                    </a>
+                    <a href="https://hdl.handle.net/1843/1603" class="art-card fu" target="_blank">
+                        <div class="art-meta">
+                            <span>Out 2025</span>
+                        </div>
+                        <div class="art-authors" style="font-size: 0.9em; color: #666; margin-top: 5px;">
+                            Por:
+                            <span>Cauã G. Marvila</span>
+                            <span>Cristiano da S. Colombo </span>
+                        </div>
+                        <div class="art-title">Avaliação de Large Language Models para o Reconhecimento de Entidades Nomeadas em Prontuários Médicos</div>
+                        <p class="art-excerpt">Este estudo preliminar avaliou o uso de LLMs (como HUMADEX e Medialbertina) para o Reconhecimento de Entidades Nomeadas (NER) em prontuários médicos em português brasileiro. Embora os testes iniciais com dados anonimizados tenham mostrado desempenho limitado (F1-Score inferior a 0,40), o trabalho mapeou desafios éticos e práticos, fornecendo aprendizados para futuros ajustes metodológicos, ampliação do dataset e etapas de fine-tuning.</p>
+                        <span class="art-cta">Ler artigo →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="experience">
+            <div class="wrap">
+                <p class="s-label">Trajetória</p>
+                <h2>EXPERIÊNCIA & FORMAÇÃO</h2>
+                <div class="exp-grid">
+                    <div>
+                        <p class="s-label" style="margin-bottom:1.5rem;">Profissional</p>
+                        <div class="timeline">
+                            <div class="tl-item fu">
+                                <div class="tl-period">2025 — Atual</div>
+                                <div class="tl-role">Desenvolvedor Backend - Bolsista</div>
+                                <div class="tl-company">IntegraCAR · IFES</div>
+                                <p class="tl-desc">Atuo na arquitetura e no desenvolvimento backend do projeto IntegraCAR, sendo responsável pela implementação de microsserviços e APIs REST seguras (via Swagger) para gestão de usuários. Desenvolvida em Python com FastAPI, a solução integrou bancos de dados relacionais e não relacionais. Também gerenciei práticas de DevOps, cobrindo rotinas de integração contínua (CI/CD), versionamento via Git, testes automatizados de segurança e desempenho, além de documentação técnica.</p>
+                            </div>
+                            <div class="tl-item fu">
+                                <div class="tl-period">2024 — 2025</div>
+                                <div class="tl-role">Pesquisador - Bolsista</div>
+                                <div class="tl-company">Instituto Federal do Espírito Santo</div>
+                                <p class="tl-desc">Este projeto visa desenvolver uma plataforma baseada em Inteligência Artificial (IA) para automatizar a análise de prontuários médicos e criar um repositório abrangente de condições de saúde. Utilizando técnicas de Processamento de Linguagem Natural (PLN), a plataforma vai extrair informações textuais, como histórico de doenças, tratamentos e diagnósticos, identificando padrões ao longo do tempo para uma melhor gestão da saúde dos pacientes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="s-label" style="margin-bottom:1.5rem;">Formação</p>
+                        <div class="edu-cards">
+                            <div class="edu-card fu">
+                                <div class="edu-degree">Bacharelado em Sistemas de Informação</div>
+                                <div class="edu-school">IFES Campus Cachoeiro de Itapemirim · 2026 – Em Andamento</div>
+                            </div>
+                            <div class="edu-card fu">
+                                <div class="edu-degree">Ensino Médio Integrado ao Curso Técnico em Informática</div>
+                                <div class="edu-school">IFES Campus Cachoeiro de Itapemirim · 2022 – 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact">
+            <div class="wrap">
+                <p class="s-label">Contato</p>
+                <h2>VAMOS CONVERSAR?</h2>
+                <p style="color:var(--muted);margin-bottom:0.5rem;">Aberto a oportunidades, colaborações e boas ideias.</p>
+                <a href="mailto:cauagmarvila@gmail.com" class="contact-email">cauagmarvila@gmail.com</a>
+                <div class="socials">
+                    <a href="https://www.linkedin.com/in/cauagmarvila" target="_blank" class="soc">↗ LinkedIn</a>
+                    <a href="https://github.com/CauaGoms" target="_blank" class="soc">↗ GitHub</a>
+                    <a href="https://lattes.cnpq.br/0322231793549899" target="_blank" class="soc">↗ Lattes</a>
+                </div>
+            </div>
+        </section>
+        <div style="max-width:var(--max);margin:0 auto;">
+            <footer>
+                <span class="f-copy">© 2026 Cauã Marvila — Todos os direitos reservados</span>
+                <span class="f-domain">cauamarvila.com.br</span>
+            </footer>
+        </div>
+        <script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+  const secs = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (scrollY >= s.offsetTop - 100) cur = s.id; });
+    links.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--cyan)' : '';
+    });
+  });
+        </script>
+    </body>
+</html>
