@@ -8,10 +8,10 @@
 ```
 ╔══════════════════════════════════════════════════════════════╗
 ║                                                              ║
-║    █▀▀ ▄▀█ █░█ ▄▀█   █▀▄▀█ ▄▀█ █▀█ █░█ █ █░░ ▄▀█          ║
-║    █▄▄ █▀█ █▄█ █▀█   █░▀░█ █▀█ █▀▄ ▀▄▀ █ █▄▄ █▀█          ║
+║       █▀▀ ▄▀█ █░█ ▄▀█   █▀▄▀█ ▄▀█ █▀█ █░█ █ █░░ ▄▀█          ║
+║       █▄▄ █▀█ █▄█ █▀█   █░▀░█ █▀█ █▀▄ ▀▄▀ █ █▄▄ █▀█          ║
 ║                                                              ║
-║    Backend Developer  ·  Researcher  ·  IFES · ES · BR      ║
+║     Backend Developer  ·  Researcher  ·  IFES · ES · BR      ║
 ╚══════════════════════════════════════════════════════════════╝
 ```
 
@@ -151,9 +151,7 @@ NLP / spaCy  ██████░░░░░░
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=CauaGoms&show_icons=true&hide_border=true&bg_color=00000000&title_color=e2e8f0&text_color=94a3b8&icon_color=cbd5e1&rank_icon=github&hide=contribs" height="150"/>
-&nbsp;&nbsp;
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=CauaGoms&layout=compact&hide_border=true&bg_color=00000000&title_color=e2e8f0&text_color=94a3b8&langs_count=6" height="150"/>
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=CauaGoms&theme=dark" height="150"/>
 
 </div>
 
