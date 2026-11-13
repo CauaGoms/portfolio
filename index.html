@@ -4,6 +4,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Cauã Marvila — Portfólio</title>
+        <meta name="description" content="Cauã Marvila — Desenvolvedor Backend e Pesquisador em IA. Agentes de IA, MCP, LLMs, RAG e APIs em Python (FastAPI).">
+
         <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
         <style>
     :root {
@@ -188,26 +190,24 @@
       height: 100%;
       border-radius: 90px;
       overflow: hidden;
-      border: 80px solid var(--border1);
+      border: 1px solid var(--border2);
       background: var(--card);
+      cursor: pointer;
     }
+    /* Duas fotos empilhadas: a 2ª aparece ao passar o mouse (ou tocar, no celular) */
     .profile-img {
-      width: 100%;
-      height: 100%;
-      filter: grayscale(0%) contrast(100%) brightness(100%);
-      mix-blend-mode: normal;
-      transform: scale(1.00);
-      
-    }
-    .profile-wrapper:hover .profile-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: grayscale(100%) contrast(110%) brightness(90%);
-      mix-blend-mode: luminosity;
-      transition: filter 0.4s ease, mix-blend-mode 0.4s ease, transform 0.4s ease;
-      
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
+    .profile-img--alt { opacity: 0; }
+    .profile-wrapper:hover .profile-img--main,
+    .profile-wrapper.swap .profile-img--main { opacity: 0; }
+    .profile-wrapper:hover .profile-img--alt,
+    .profile-wrapper.swap .profile-img--alt { opacity: 1; transform: scale(1.03); }
     /* Moldura decorativa tech externa */
     .profile-container::before {
       content: '';
@@ -516,6 +516,8 @@
     .fu:nth-child(4) { transition-delay: 210ms; }
     .fu:nth-child(5) { transition-delay: 280ms; }
     .fu:nth-child(6) { transition-delay: 350ms; }
+    .fu:nth-child(7) { transition-delay: 420ms; }
+    .fu:nth-child(8) { transition-delay: 490ms; }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 960px) {
@@ -571,7 +573,7 @@
                         <em>MARVILA</em>
                     </h1>
                     <p class="hero-desc">
-                        Desenvolvedor Backend & Pesquisador focado em transformar tecnologia em soluções para problemas reais com Código limpo, arquitetura sólida e uma pitada de criatividade.
+                        Desenvolvedor Backend & Pesquisador em IA, focado em agentes de IA, LLMs e APIs em Python. Transformo tecnologia em soluções para problemas reais com código limpo, arquitetura sólida e uma pitada de criatividade.
                     </p>
                     <div class="hero-btns">
                         <a href="#projects" class="btn-p">Ver Projetos →</a>
@@ -581,7 +583,8 @@
                 <div class="hero-right-stack">
                     <div class="profile-container fu">
                         <div class="profile-wrapper">
-                            <img src="minha_foto.jpeg" alt="Cauã Marvila" class="profile-img">
+                            <img src="minha_foto.jpeg" alt="Cauã Marvila" class="profile-img profile-img--main">
+                            <img src="minha_foto_2.jpeg" alt="" aria-hidden="true" class="profile-img profile-img--alt">
                         </div>
                     </div>
                     <div class="hero-stats-grid">
@@ -619,8 +622,12 @@
                     <div>
                         <div class="skills-grid">
                             <div class="sk fu">
+                                <div class="sk-name">LLMs & RAG</div>
+                                <div class="sk-desc">LangChain, RAG, Hugging Face, Prompt Engineering</div>
+                            </div>
+                            <div class="sk fu">
                                 <div class="sk-name">Backend & APIs</div>
-                                <div class="sk-desc">Python (FastAPI, Django), Pydantic, Jinja2</div>
+                                <div class="sk-desc">Python (FastAPI, Django), Pydantic, pytest, Redis</div>
                             </div>
                             <div class="sk fu">
                                 <div class="sk-name">Front-end</div>
@@ -631,16 +638,12 @@
                                 <div class="sk-desc">Docker, CI/CD, Git/GitHub</div>
                             </div>
                             <div class="sk fu">
-                                <div class="sk-name">Dados & IA</div>
-                                <div class="sk-desc">ML, análise de dados, LLMs, RAG, PLN</div>
-                            </div>
-                            <div class="sk fu">
                                 <div class="sk-name">Banco de Dados</div>
                                 <div class="sk-desc">MySQL, PostgreSQL, SQLite</div>
                             </div>
                             <div class="sk fu">
-                                <div class="sk-name">Pesquisa</div>
-                                <div class="sk-desc">Publicações técnicas e científicas</div>
+                                <div class="sk-name">Pesquisa em IA</div>
+                                <div class="sk-desc">PLN, NER clínico, avaliação de LLMs, ML</div>
                             </div>
                         </div>
                     </div>
@@ -738,7 +741,7 @@
         <section id="articles">
             <div class="wrap">
                 <p class="s-label">Publicações</p>
-                <h2>ESCRITO & PESQUISADO</h2>
+                <h2>ESCRITO & PUBLICADO</h2>
                 <p class="s-intro">Publicações sobre tecnologia, IA e pesquisa aplicada.</p>
                 <div class="art-grid">
                     <a href="https://doi.org/10.5753/sbsi.2026.248331" class="art-card fu" target="_blank">
@@ -790,7 +793,7 @@
                                 <div class="tl-period">2024 — 2025</div>
                                 <div class="tl-role">Pesquisador - Bolsista</div>
                                 <div class="tl-company">Instituto Federal do Espírito Santo</div>
-                                <p class="tl-desc">Este projeto visa desenvolver uma plataforma baseada em Inteligência Artificial (IA) para automatizar a análise de prontuários médicos e criar um repositório abrangente de condições de saúde. Utilizando técnicas de Processamento de Linguagem Natural (PLN), a plataforma vai extrair informações textuais, como histórico de doenças, tratamentos e diagnósticos, identificando padrões ao longo do tempo para uma melhor gestão da saúde dos pacientes.</p>
+                                <p class="tl-desc">Este projeto visa desenvolver uma plataforma baseada em Inteligência Artificial (IA) para automatizar a análise de prontuários médicos e criar um repositório abrangente de condições de saúde. Utilizando técnicas de Processamento de Linguagem Natural (PLN), a plataforma vai extrair informações textuais, como histórico de doenças, tratamentos e diagnósticos, identificando padrões ao longo do tempo para uma melhor gestão da saúde dos pacientes. No projeto, trabalhei com NER, RAG com LangChain, modelos do Hugging Face e avaliação de LLMs em português.</p>
                             </div>
                         </div>
                     </div>
@@ -834,6 +837,10 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
   }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
   document.querySelectorAll('.fu').forEach(el => obs.observe(el));
+
+  // No celular (sem mouse), tocar na foto alterna entre as duas
+  const pw = document.querySelector('.profile-wrapper');
+  if (pw) pw.addEventListener('click', () => pw.classList.toggle('swap'));
 
   const secs = document.querySelectorAll('section[id]');
   const links = document.querySelectorAll('.nav-links a');
